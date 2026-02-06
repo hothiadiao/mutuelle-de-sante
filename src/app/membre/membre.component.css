@@ -1,0 +1,121 @@
+/* ===== Page générale ===== */
+.container {
+  max-width: 1200px;
+}
+
+/* ===== Titre ===== */
+h3 {
+  font-weight: 600;
+  color: #198754; /* vert santé */
+  text-align: center; /* ✅ centre horizontalement */
+  margin-bottom: 20px; /* optionnel pour espacement */
+   margin-left: 500px;
+}
+
+
+/* ===== Carte tableau ===== */
+.card {
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  border: none;
+  margin-left: 210px;
+  margin-right: auto;
+  max-width: 95%;
+}
+
+/* ===== Tableau ===== */
+.table thead th {
+  /*vertical-align: middle;
+  text-align: center;
+  font-size: 0.95rem;*/
+  text-align: center; /* Centrer le texte des titres */
+  vertical-align: middle;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.table tbody td {
+ /* vertical-align: middle;
+  font-size: 0.9rem;*/
+  text-align: center; /* Centrer le texte des cellules */
+  vertical-align: middle;
+  font-size: 0.9rem;
+}
+
+/* Centrer la colonne actions */
+.table td:last-child,
+.table th:last-child {
+ /* text-align: center;
+  white-space: nowrap;
+*/
+  text-align: center; /* Centrer les boutons */
+  white-space: nowrap;
+}
+
+/* ===== Boutons ===== */
+button i {
+  margin-right: 4px;
+}
+
+.btn-sm {
+  padding: 4px 8px;
+  font-size: 0.8rem;
+}
+
+/* Bouton Ajouter */
+.btn-success {
+  box-shadow: 0 2px 4px rgba(25, 135, 84, 0.4);
+}
+
+/* ===== Modal ===== */
+.modal-content {
+  border-radius: 10px;
+}
+
+.modal-header {
+  background-color: #198754;
+  color: #fff;
+}
+
+.modal-title {
+  font-weight: 600;
+}
+
+.modal-footer {
+  border-top: none;
+}
+
+/* ===== Formulaire ===== */
+label {
+  font-weight: 500;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+input.form-control {
+  font-size: 0.9rem;
+}
+
+input.form-control:focus {
+  border-color: #198754;
+  box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+}
+
+
+/* ===== Centrer la table au milieu ===== */
+
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  h3 {
+    font-size: 1.2rem;
+  }
+
+  .btn-success {
+    font-size: 0.85rem;
+  }
+
+  .table {
+    font-size: 0.85rem;
+  }
+}

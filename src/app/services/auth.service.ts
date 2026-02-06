@@ -20,7 +20,7 @@ export class AuthService {
   login(email: string, password: string): boolean {
     const validUsers = [
       { email: 'responsablecmu@gmail.com', password: 'cmu12345' },
-      { email: 'agentcmu@gmail.com', password: 'agentcmu1234' },
+      { email: 'directeurcmu@gmail.com', password: 'directeurcmu1234' },
     ];
     const user = validUsers.find(
       (u) => u.email === email && u.password === password

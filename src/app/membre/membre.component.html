@@ -1,0 +1,256 @@
+<app-navbar></app-navbar>
+
+<div class="container mt-4">
+  <!-- Titre + bouton ajouter -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Gestion des membres</h3>
+    <button class="btn btn-success"
+            (click)="resetSelectedmembre(); openModal()">
+      <i class="fa fa-user-plus"></i> Ajouter un membre
+    </button>
+  </div>
+  <!-- Tableau des membres -->
+  <div class="card">
+    <table class="table table-hover mb-0">
+      <thead class="table-success">
+        <tr>
+          <th>Matricule</th>
+          <th>Prénom</th>
+          <th>Nom</th>
+          <th>Date de naissance</th>
+          <th>Téléphone</th>
+          <th>Adresse</th>
+          <th>Antenne</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let membre of membreList">
+          <td>{{ membre.matricule }}</td>
+          <td>{{ membre.prenom }}</td>
+          <td>{{ membre.nom }}</td>
+          <td>{{ membre.dateNaissance }}</td>
+          <td>{{ membre.telephone }}</td>
+          <td>{{ membre.adresse }}</td>
+          <td>{{ membre.antenne }}</td>
+          <td>
+          
+<!-- Bouton Ayants droit -->
+            
+          <button class="btn btn-info btn-sm me-1"
+          (click)="onGererAyantsDroit(membre)" >
+          <i class="fa fa-users"></i> Ayants droit
+          </button>
+            <!-- Modifier -->
+            <button class="btn btn-warning btn-sm me-1"
+              (click)="editmembre(membre); openModal()">
+              <i class="bi bi-pencil-square"></i>
+            </button>
+            <!-- Supprimer -->
+            <button class="btn btn-danger btn-sm"
+                    (click)="deletemembre(membre.id)"
+                    title="Supprimer">
+               <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+</div>
+<div class="modal fade" id="membre" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Formulaire membre</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal1-body">
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label>Prénom</label>
+            <input class="form-control" [(ngModel)]="selectedmembre.prenom">
+          </div>
+
+           <div class="col-md-6">
+            <label>Nom</label>
+            <input class="form-control" [(ngModel)]="selectedmembre.nom">
+          </div>
+
+          <div class="col-md-6">
+            <label>Date de naissance</label>
+            <input type="date" class="form-control" name="dateNaissance"  [(ngModel)]="selectedmembre.dateNaissance">
+          </div>
+
+          <div class="col-md-6">
+            <label>Téléphone</label>
+            <input class="form-control" [(ngModel)]="selectedmembre.telephone">
+          </div>
+
+          <div class="col-md-6">
+            <label>Adresse</label>
+            <input class="form-control" [(ngModel)]="selectedmembre.adresse">
+          </div>
+
+          <div class="col-md-6">
+            <label>Antenne</label>
+            <input class="form-control" [(ngModel)]="selectedmembre.antenne">
+          </div>
+
+
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <!--<button class="btn btn-secondary" (click)="closeModal()">Annuler</button>-->
+        <button class="btn btn-secondary"
+        (click)="resetSelectedmembre()">
+        Annuler
+       </button>
+       
+        <button class="btn btn-success"
+                *ngIf="!selectedmembre.id"
+                (click)="createmembre()">
+          Enregistrer
+        </button>
+        <button class="btn btn-primary"
+                *ngIf="selectedmembre.id"
+                (click)="updatemembre(); closeModal()">
+          Modifier
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+  <!--Formulaire de gestion des ayants droit-->
+<!-- MODAL AYANTS DROIT -->
+<div class="modal fade" id="ayantDroitModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <!-- HEADER -->
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">
+          Ayants droit du membre :
+          {{ selectedMembre?.prenom }} {{ selectedMembre?.nom }}
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body">
+
+        <!-- FORMULAIRE -->
+        <div class="row g-3 mb-3">
+
+          <div class="col-md-6">
+            <label>Prénom</label>
+            <input type="text"
+                   class="form-control"
+                   [(ngModel)]="ayantDroitForm.prenom"
+                   name="prenom">
+          </div>
+
+          <div class="col-md-6">
+            <label>Nom</label>
+            <input type="text"
+                   class="form-control"
+                   [(ngModel)]="ayantDroitForm.nom"
+                   name="nom">
+          </div>
+
+          <div class="col-md-6">
+            <label>Lien</label>
+            <select class="form-control"
+                    [(ngModel)]="ayantDroitForm.lien"
+                    name="lien">
+              <option value="">-- Sélectionner --</option>
+              <option>Épouse</option>
+              <option>Enfant</option>
+              <option>Parent</option>
+              <option>Autre</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label>Âge</label>
+            <input type="number"
+                   class="form-control"
+                   [(ngModel)]="ayantDroitForm.age"
+                   name="age">
+          </div>
+
+        </div>
+
+        <!-- BOUTON ENREGISTRER / MODIFIER -->
+        <div class="mb-3 text-end">
+          <button class="btn btn-success"
+                  *ngIf="!isEditAyantDroit"
+                  (click)="saveAyantDroit()">
+            Enregistrer
+          </button>
+
+          <button class="btn btn-warning"
+                  *ngIf="isEditAyantDroit"
+                  (click)="saveAyantDroit()">
+            Modifier
+          </button>
+        </div>
+
+        <hr>
+
+        <!-- TABLEAU DES AYANTS DROIT -->
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>Prénom</th>
+              <th>Nom</th>
+              <th>Lien</th>
+              <th>Âge</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let a of ayantDroitList">
+              <td>{{ a.prenom }}</td>
+              <td>{{ a.nom }}</td>
+              <td>{{ a.lien }}</td>
+              <td>{{ a.age }}</td>
+              <td>
+                <button class="btn btn-sm btn-warning me-1"
+                        (click)="editAyantDroit(a)">
+                  Modifier
+                </button>
+                <button class="btn btn-sm btn-danger"
+                        (click)="deleteAyantDroit(a.id)">
+                  Supprimer
+                </button>
+              </td>
+            </tr>
+
+            <tr *ngIf="ayantDroitList.length === 0">
+              <td colspan="5" class="text-center text-muted">
+                Aucun ayant droit enregistré
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer">
+        <button type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal">
+          Fermer
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+

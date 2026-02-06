@@ -88,15 +88,31 @@
   text-decoration: underline; /* Souligner le texte au survol */
   cursor: pointer; /* Change le curseur en main lorsqu'on survole le lien */
 }
-  /* Espacement et alignement */
-  .d-grid {
-    margin-top: 1rem;
-  }
+  /* Espacement et alignement
+  .d-grid button {
+  margin-bottom: 0.5rem;
+}
+ */
   
   .text-center {
     margin-top: 1rem;
     font-size: 0.875rem;
   }
+
+  .button-row {
+  display: flex;
+  justify-content: center;
+  gap: 1rem; /* espace entre les boutons */
+  margin-top: 1rem;
+  flex-wrap: wrap; /* pour rester responsive */
+}
+
+.button-row .btn {
+  flex: 1 1 45%;  /* chaque bouton prend environ 45% de la largeur */
+  max-width: 200px; /* largeur max */
+  margin: 0; /* annule le margin auto */
+}
+
   
   /* Trapèze vert à gauche */
   

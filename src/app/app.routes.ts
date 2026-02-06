@@ -1,10 +1,9 @@
-
 import { LoginComponent } from './login/login.component'; 
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { AppComponent } from './app.component';
 import { Routes } from '@angular/router';
-import { AdhesionComponent } from './adhesion/adhesion.component';
-import { BeneficiaireComponent } from './beneficiaire/beneficiaire.component';
+import { membreComponent } from './membre/membre.component';
+import { PrestationComponent } from './prestation/prestation.component';
 import { CotisationComponent } from  './cotisation/cotisation.component';
 
 export const routes: Routes = [
@@ -13,11 +12,12 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent },  
   { path: '', component: AppComponent, children: [  
     { path: 'dashboard', component: DashboardComponent },
-    { path: 'adhesion', component: AdhesionComponent },
-    { path: 'beneficiaire', component: BeneficiaireComponent },
+    { path: 'membre', component: membreComponent },
     { path: 'cotisation', component: CotisationComponent },
+     { path: 'prestation', component: PrestationComponent },
     
   ]},
   { path: '**', redirectTo: '/login' } ,
+  
  
 ];

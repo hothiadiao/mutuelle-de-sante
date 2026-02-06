@@ -1,71 +1,4 @@
-/*
-import { Component, OnInit } from '@angular/core';
-import { GestionService } from '../services/gestion.service';
 
-@Component({
-  selector: 'app-beneficiaire',
-  templateUrl: './beneficiaire.component.html',
-  styleUrls: ['./beneficiaire.component.css']
-})
-export class BeneficiaireComponent implements OnInit {
-  adhesion = [];
-
-  constructor(private gestionService: GestionService) {}
-
-  ngOnInit() {
-    this.adhesion = this.gestionService.getAdherents();
-  }
-}
-  */
- /*import { Component, OnInit } from '@angular/core';
- import { GestionService } from '../services/gestion.service';
- 
- @Component({
-   selector: 'app-adhesion',
-   templateUrl: './adhesion.component.html',
-   styleUrls: ['./adhesion.component.css']
- })
- export class AdhesionComponent implements OnInit {
-   adherents = [];
-   nouvelAdherent = { nom: '', cotisation: 0 };
- 
-   constructor(private gestionService: GestionService) {}
- 
-   ngOnInit() {
-     this.adherents = this.gestionService.getAdherents();
-   }
- 
-   ajouterAdherent() {
-     if (this.nouvelAdherent.nom && this.nouvelAdherent.cotisation) {
-       this.gestionService.addAdherent(this.nouvelAdherent);
-       this.nouvelAdherent = { nom: '', cotisation: 0 };
-     }
-   }
- }
- */
- /*
- import { Component, OnInit } from '@angular/core';
- import { GestionService } from '../services/gestion.service';
- 
- @Component({
-   selector: 'app-adhesion',
-   templateUrl: './adhesion.component.html',
-   styleUrls: ['./adhesion.component.css']
- })
- export class AdhesionComponent implements OnInit {
- 
-   /*
-   adherents: { id: number; nom: string; cotisation: number; beneficiaires: string[] }[] = [];
- 
-   constructor(private gestionService: GestionService) {}
- 
-   ngOnInit(): void {
-     this.adherents = this.gestionService.getAdherents();
-   }
-    
-   
- }
-  */
  import { CommonModule } from '@angular/common';
  import { Component, OnInit } from '@angular/core';
  import { FormsModule } from '@angular/forms';
@@ -75,13 +8,13 @@ export class BeneficiaireComponent implements OnInit {
  declare var window: any;  // Déclare l'objet window pour utiliser Bootstrap Modal
  
  @Component({
-   selector: 'app-beneficiaire',
+   selector: 'app-prestation',
    standalone: true,
    imports: [CommonModule, RouterModule, FormsModule,NavbarComponent], // Assurez-vous que FormsModule est bien importé
-   templateUrl: './beneficiaire.component.html',
-   styleUrls: ['./beneficiaire.component.css']
+   templateUrl: './prestation.component.html',
+   styleUrls: ['./prestation.component.css']
  })
- export class BeneficiaireComponent implements OnInit {
+ export class PrestationComponent implements OnInit {
    selectedAdhesion: any = { matricule: '', nom: '', prenom: '' }; 
    // Liste des étudiants
    adhesionList = [
